@@ -20,3 +20,7 @@ Repo Settings → Pages → Source: GitHub Actions. Workflow push’dan so‘ng 
 5. Bot tokenini hech qachon kodga, commitga yoki chatga qo‘shmang. Uni hosting sozlamalarida secret sifatida saqlang.
 
 BotFather’ga Telegram Mini App URL’ni Menu Button/Web App sifatida kiritish kerak. Bot o‘zi mustaqil ishlashi uchun host doim online bo‘lishi shart; GitHub Pages faqat frontend’ni host qiladi.
+
+
+## Telegram bot maxfiyligi
+Bot tokeni faqat bot ishlaydigan hostning secret/environment settings хэсэгт BOT_TOKEN нэрээр хадгалагдана. ADMIN_CHAT_ID нь мөн host setting-д тохируулна.
