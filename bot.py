@@ -95,6 +95,8 @@ async def receive_order(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     message = update.effective_message
     try:
         order = json.loads(message.web_app_data.data)
+        if not isinstance(order, dict):
+            raise ValueError("order must be an object")
         name = str(order.get("name", "")).strip()[:100]
         phone = str(order.get("phone", "")).strip()[:50]
         note = str(order.get("note", "")).strip()[:500]
