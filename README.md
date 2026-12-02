@@ -10,7 +10,7 @@ ANISÉ — Jizzaxdagi Parij kayfiyatidagi kafe uchun oq, mayin pushti va tillo r
 - Logo: [anise-logo.svg](anise-logo.svg)
 
 ## Menyu va dizayn
-Mini App’da 38 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia Cafe & Bakery rasmiy katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va Anise narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va ko‘rsatilgan narxlarni Anise tasdiqlashi kerak.
+Mini App’da 51 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia Cafe & Bakery rasmiy katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va Anise narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va ko‘rsatilgan narxlarni Anise tasdiqlashi kerak.
 
 Sayt yuklanganda mayin, original Web Audio musette-uslubidagi instrumental ohangni boshlashga urinadi. Telegram yoki brauzer ovozni avtomatik qo‘ymasa, foydalanuvchi yuqoridagi ♫ tugmasini bir marta bosib yoqadi. Fon fotosuratlari va taom rasmlari Unsplash manbalaridan olinadi.
 
