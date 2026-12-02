@@ -12,7 +12,7 @@ ANISÉ — Jizzaxdagi Parij kayfiyatidagi kafe uchun oq, mayin pushti va tillo r
 ## Menyu va dizayn
 Mini App’da 51 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia Cafe & Bakery rasmiy katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va Anise narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va ko‘rsatilgan narxlarni Anise tasdiqlashi kerak.
 
-Sayt yuklanganda mayin, original Web Audio musette-uslubidagi instrumental ohangni boshlashga urinadi. Telegram yoki brauzer ovozni avtomatik qo‘ymasa, foydalanuvchi yuqoridagi ♫ tugmasini bir marta bosib yoqadi. Fon fotosuratlari va taom rasmlari Unsplash manbalaridan olinadi.
+Fon musiqasi: Émile Waldteufelning «The Sirens Waltz» asari, Pietro Deiro ijrosidagi tarixiy akkordeon yozuvi. Yozuv [Wikimedia Commons’da jamoat mulki](https://commons.wikimedia.org/wiki/File:The_Sirens_Waltz_(op._154)_(1878).ogg) sifatida berilgan. Mini App musiqa ijrosini boshlashga urinadi; Telegram yoki brauzer avto-ijroni bloklasa, foydalanuvchi yuqoridagi ♫ tugmasini bosib yoqadi. Fon va taom rasmlari Unsplash manbalaridan olinadi.
 
 ## Buyurtma oqimi
 Mijoz savatga mahsulot qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, ism, telefon va zarur bo‘lsa manzilini yuboradi. Bot jami narxni o‘z katalogidan qayta hisoblaydi va admin buyurtmani qabul qilish/holatini belgilash tugmalarini ko‘radi.
