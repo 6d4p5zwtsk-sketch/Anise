@@ -23,4 +23,4 @@ BotFather’ga Telegram Mini App URL’ni Menu Button/Web App sifatida kiritish 
 
 
 ## Telegram bot maxfiyligi
-Bot tokeni faqat bot ishlaydigan hostning secret/environment settings хэсэгт BOT_TOKEN нэрээр хадгалагдана. ADMIN_CHAT_ID нь мөн host setting-д тохируулна.
+Bot tokeni faqat bot ishlaydigan hostingdagi maxfiy environment setting’da BOT_TOKEN nomi bilan saqlansin. ADMIN_CHAT_ID ham shu hosting sozlamasida belgilanadi.
