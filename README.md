@@ -7,28 +7,21 @@ Parij kayfiyatidagi Anise kafe uchun pushti va tillo ranglardagi buyurtma ilovas
 - Telegram bot: https://t.me/anisejizzax_bot
 - Telegram kanal: https://t.me/jizzax_anise
 - Logo: [anise-logo.svg](anise-logo.svg)
-
-GitHub Pages main branchidagi root papkadan nashr qilinadi.
+- Kanal matnlari: [telegram-channel-copy.md](telegram-channel-copy.md)
 
 ## Buyurtma oqimi
-Mijoz mahsulotlarni savatga qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi va ism, telefon, zarur bo‘lsa manzilini yuboradi. Bot narxlarni serverdagi katalogdan qayta hisoblaydi. Admin yangi buyurtma, mijoz Telegram nomi va aloqa ma’lumotlarini oladi; admin tugmalari orqali qabul qilindi, tayyorlanmoqda yoki tayyor holatini mijozga yuboradi.
+Mijoz mahsulotlarni savatga qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, ism va telefonini, yetkazishda manzilini yuboradi. Bot narxlarni o‘z katalogidan qayta hisoblaydi. Admin yangi buyurtma va mijoz ma’lumotlarini oladi. Admin tugmalari buyurtma holatini mijozga xabar qiladi.
 
-Bot kodi: `bot.py`. Python 3.11+ va dependencies uchun `pip install -r requirements.txt`, so‘ng `python bot.py`.
+## Hali kerak bo‘ladigan ishga tushirish sozlamalari
+Bot kodi bot.py doimiy ishlaydigan Python hostingda ishlashi kerak. Maxfiy hosting sozlamalari:
+- BOT_TOKEN — BotFather’dan olingan joriy token.
+- ADMIN_CHAT_ID — buyurtma boradigan admin chat ID. Admin botga /start, keyin /id yuborib ID sini oladi.
+- WEB_APP_URL — ixtiyoriy, standart qiymat yuqoridagi GitHub Pages manzili.
 
-## Hosting sozlamalari
-Botni doim ishlaydigan Python hostingga joylang. Maxfiy environment settings:
-- `BOT_TOKEN` — BotFather’dan olingan token. GitHub/chat/kanalga hech qachon yozilmaydi.
-- `ADMIN_CHAT_ID` — buyurtmalar yuboriladigan admin Telegram chat ID.
-- `WEB_APP_URL` — ixtiyoriy; odatda yuqoridagi GitHub Pages manzili.
+Tokenni GitHub, kanal yoki chatga joylamang. Hozirgi repository o‘zgarishlari statik GitHub Pages’ga avtomatik tarqaladi; Python bot serveri esa hostingga alohida o‘rnatilishi lozim.
 
-Admin botga `/start` yuboradi, `/id` orqali chat ID sini ko‘radi va shu raqamni hostingga kiritadi.
-
-## Kanal uchun
-Kanal profilida quyidagi bio ishlatish mumkin:
-`☕ Anise — Jizzaxdagi Parij kayfiyati. Yangi qahva, kruassan va nafis shirinliklar. Buyurtma berish uchun “Menyuni ochish” tugmasini bosing. 🥐🌷`
-
-Kanal postida bitta “Menyuni ochish” tugmasi botning mini ilova sahifasiga yo‘naltiradi:
-https://t.me/anisejizzax_bot/app?startapp=channel
+## Kanalga Mini App tugmasi
+Botning shaxsiy chatidagi “Menyu” tugmasi mavjud mini ilovani ochadi. Kanal postidagi bitta tugmadan Telegram ichida to‘g‘ridan-to‘g‘ri Mini App ochilishi uchun BotFather’da asosiy Mini App’ni ro‘yxatdan o‘tkazish va shundan keyin https://t.me/anisejizzax_bot/<app-short-name>?startapp=channel havolasini ishlatish kerak. Kanal uchun taklif qilingan bio, post va logo telegram-channel-copy.md faylida.
 
 ## Muhim
-Menyu va narxlar hozir namuna qiymatlar; kafening tasdiqlangan menyusi bilan almashtirish kerak. Yetkazib berish narxi/vaqti botda va mini ilovada xodim tomonidan tasdiqlanishi ko‘rsatiladi.
+Menyu mahsulotlari va narxlari hozircha namuna qiymatlar; kafening haqiqiy tasdiqlangan menyusi bilan almashtirish kerak.
