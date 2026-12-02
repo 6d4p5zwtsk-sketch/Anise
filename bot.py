@@ -73,6 +73,19 @@ CATALOG = {
     36: ("Asalli tort", 39000),
     37: ("Red velvet", 42000),
     38: ("Bento tort", 99000),
+    39: ("Malinali bulochka", 23000),
+    40: ("Olmali bulochka", 22000),
+    41: ("Ko‘knorli bulochka", 22000),
+    42: ("O‘rik-bodomli bulochka", 25000),
+    43: ("Gilosli bulochka", 24000),
+    44: ("Vatrushka", 22000),
+    45: ("Yong‘oqli qatlama", 26000),
+    46: ("Rezavorli kruassan", 31000),
+    47: ("Tiramisu chizkeyk", 42000),
+    48: ("Apelsin-passion chizkeyk", 44000),
+    49: ("Oreo chizkeyk", 42000),
+    50: ("Asalli chizkeyk", 41000),
+    51: ("Shokoladli chizkeyk", 42000),
 }
 
 
