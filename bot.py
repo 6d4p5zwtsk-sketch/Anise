@@ -33,14 +33,46 @@ WEB_APP_URL = os.getenv(
     "WEB_APP_URL", "https://6d4p5zwtsk-sketch.github.io/Anise/"
 )
 
-# Demo menu. Replace names and prices with Anise's approved current menu.
+# Working draft menu: Anise must confirm products and prices before accepting live orders.
 CATALOG = {
-    1: ("Anise latte", 32000),
-    2: ("Café crème", 26000),
-    3: ("Croissant au beurre", 28000),
-    4: ("Parij nonushtasi", 69000),
-    5: ("Raspberry éclair", 35000),
-    6: ("Crème brûlée", 38000),
+    1: ("Espresso", 18000),
+    2: ("Americano", 22000),
+    3: ("Cappuccino", 29000),
+    4: ("Café latte", 32000),
+    5: ("Flat white", 33000),
+    6: ("Mocha", 35000),
+    7: ("Vanilli raf", 36000),
+    8: ("Muzli latte", 34000),
+    9: ("Muzli karamel qahva", 37000),
+    10: ("Malinali limonad", 29000),
+    11: ("Shaftolili muzli choy", 27000),
+    12: ("Kruassan klassik", 24000),
+    13: ("Shokoladli kruassan", 29000),
+    14: ("Bodomli kruassan", 32000),
+    15: ("Pista kruassan", 36000),
+    16: ("Dolchinli bulochka", 25000),
+    17: ("Parij nonushtasi", 59000),
+    18: ("Omelet & kruassan", 54000),
+    19: ("Avokado tost", 49000),
+    20: ("Granola & yogurt", 42000),
+    21: ("Croque-monsieur", 52000),
+    22: ("Tovuq sendvichi", 49000),
+    23: ("Sabzavotli quiche", 44000),
+    24: ("Vanilli éclair", 32000),
+    25: ("Malinali tartlet", 34000),
+    26: ("Makaron — 3 dona", 39000),
+    27: ("Crème brûlée", 36000),
+    28: ("Shokoladli fondan", 39000),
+    29: ("Brownie noix", 29000),
+    30: ("San-Sebastian klassik", 39000),
+    31: ("San-Sebastian shokolad", 42000),
+    32: ("New York chizkeyk", 39000),
+    33: ("Lotus chizkeyk", 43000),
+    34: ("Malinali shokolad tort", 47000),
+    35: ("Mille-feuille", 42000),
+    36: ("Asalli tort", 39000),
+    37: ("Red velvet", 42000),
+    38: ("Bento tort", 99000),
 }
 
 
