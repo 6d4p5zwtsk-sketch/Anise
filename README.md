@@ -1,28 +1,26 @@
 # Anise Telegram Mini App
 
-Parij kayfiyatidagi Anise kafe uchun pushti va tillo ranglardagi buyurtma ilovasi.
+ANISÉ — Jizzaxdagi Parij kayfiyatidagi kafe uchun oq, mayin pushti va tillo ranglardagi buyurtma ilovasi.
 
 ## Havolalar
 - Menyu: https://6d4p5zwtsk-sketch.github.io/Anise/
-- Telegram Mini App (bot ichida): https://t.me/anisejizzax_bot?startapp
+- Telegram Mini App: https://t.me/anisejizzax_bot?startapp
 - Telegram bot: https://t.me/anisejizzax_bot
 - Telegram kanal: https://t.me/jizzax_anise
 - Logo: [anise-logo.svg](anise-logo.svg)
-- Kanal matnlari: [telegram-channel-copy.md](telegram-channel-copy.md)
+
+## Menyu va dizayn
+Mini App’da 38 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia Cafe & Bakery rasmiy katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va Anise narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va ko‘rsatilgan narxlarni Anise tasdiqlashi kerak.
+
+Sayt yuklanganda mayin, original Web Audio musette-uslubidagi instrumental ohangni boshlashga urinadi. Telegram yoki brauzer ovozni avtomatik qo‘ymasa, foydalanuvchi yuqoridagi ♫ tugmasini bir marta bosib yoqadi. Fon fotosuratlari va taom rasmlari Unsplash manbalaridan olinadi.
 
 ## Buyurtma oqimi
-Mijoz mahsulotlarni savatga qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, ism va telefonini, yetkazishda manzilini yuboradi. Bot narxlarni server tarafda qayta hisoblaydi. Bot serveri hostingda ishga tushgach, admin yangi buyurtma va mijoz ma’lumotlarini oladi. Admin tugmalari buyurtma holatini mijozga xabar qiladi.
+Mijoz savatga mahsulot qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, ism, telefon va zarur bo‘lsa manzilini yuboradi. Bot jami narxni o‘z katalogidan qayta hisoblaydi va admin buyurtmani qabul qilish/holatini belgilash tugmalarini ko‘radi.
 
-## Hali kerak bo‘ladigan ishga tushirish sozlamalari
+## Hosting
 Bot kodi bot.py doimiy ishlaydigan Python hostingda ishlashi kerak. Maxfiy hosting sozlamalari:
 - BOT_TOKEN — BotFather’dan olingan amaldagi token.
-- ADMIN_CHAT_ID — buyurtma boradigan admin chat ID. Hosting ishga tushgach admin botga /start, keyin /id yuborib ID sini oladi.
-- WEB_APP_URL — ixtiyoriy, standart qiymat yuqoridagi GitHub Pages manzili.
+- ADMIN_CHAT_ID — buyurtma boradigan admin chat ID. Botga /start va /id yuborilgach olinadi.
+- WEB_APP_URL — ixtiyoriy; standart qiymat GitHub Pages manzili.
 
-Tokenni GitHub, kanal yoki chatga joylamang. GitHub Pages’dagi Mini App alohida tarqaladi; Python bot serveri hostingga alohida o‘rnatilishi va uzluksiz ishlashi kerak.
-
-## Kanalga Mini App
-BotFather’da asosiy Mini App sozlangan. Kanal posti https://t.me/anisejizzax_bot?startapp havolasini o‘z ichiga oladi; Telegram uni LAUNCH tugmali Mini App preview sifatida ko‘rsatadi. Bot kanalga faqat post joylash huquqi bilan qo‘shilgan.
-
-## Menyu
-Mahsulotlar va narxlar hozircha namuna qiymatlar; kafening tasdiqlangan menyusi, narxlari va rasmlari bilan almashtirish kerak.
+Tokenni GitHub, kanal yoki chatga joylamang. GitHub Pages Mini App’ni tarqatadi; Telegram bot serveri hostingda alohida va uzluksiz ishlashi zarur.
