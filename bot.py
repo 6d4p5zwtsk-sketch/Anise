@@ -33,7 +33,7 @@ async def receive_order(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     except (ValueError, TypeError, json.JSONDecodeError):
         await update.effective_message.reply_text("Buyurtma ma’lumotini o‘qiy olmadim. Iltimos, qayta yuboring.")
         return
-    message = ("🌷 <b>Anise — yangi buyurtma</b>\\n\\n" + "\\n".join(lines) + f"\\n\\n<b>Jami:</b> {total:,} so‘m\\n<b>Mijoz:</b> {name}\\n<b>Telefon:</b> {phone}" + (f"\\n<b>Izoh:</b> {note}" if note else ""))
+    message = ("🌷 <b>Anise — yangi buyurtma</b>\n\n" + "\n".join(lines) + f"\n\n<b>Jami:</b> {total:,} so‘m\n<b>Mijoz:</b> {name}\n<b>Telefon:</b> {phone}" + (f"\n<b>Izoh:</b> {note}" if note else ""))
     if ADMIN_CHAT_ID:
         await context.bot.send_message(chat_id=int(ADMIN_CHAT_ID), text=message, parse_mode="HTML")
     await update.effective_message.reply_text("Buyurtmangiz Anise’ga yuborildi. Rahmat! ☕")
