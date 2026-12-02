@@ -1,29 +1,26 @@
 # Anise Telegram Mini App
 
-Parij kayfiyatidagi Anise kafe uchun pushti va tillo ranglardagi Telegram buyurtma Mini App prototipi.
+Parij atmosferasidagi Anise kafe uchun pushti va tillo ranglardagi buyurtma ilovasi.
 
-## Fayllar
-- index.html — mobil menyu, kategoriya filtrlari, savat va buyurtma formasi.
-- bot.py — Telegram bot: Mini App’dan kelgan buyurtmani qabul qiladi va sozlangan admin chatiga yuboradi.
-- GitHub Actions workflow — GitHub Pages’ga avtomatik joylaydi.
+## Jonli menyu
+https://6d4p5zwtsk-sketch.github.io/Anise/
 
-> Hozirgi menyu, narxlar, ish vaqti va taom rasmlari namuna. Ishga tushirishdan avval haqiqiy ma’lumotlarga almashtiring.
+GitHub Pages main branchidagi root papkadan nashr qilinadi. O‘zgarishlar yangi commitdan keyin avtomatik tarqaladi.
 
-## Mini App sahifasini ochish
-Repo Settings → Pages → Source: GitHub Actions. Workflow push’dan so‘ng Pages sayti nashr etiladi. URL odatda https://6d4p5zwtsk-sketch.github.io/Anise/ bo‘ladi.
+## Bot
+Telegram: https://t.me/anisejizzax_bot  
+BotFather’da Anise • Parij Kafesi nomi, o‘zbekcha tavsif, start va menu buyruqlari, hamda Menyu tugmasi Mini App manziliga sozlangan.
 
-## Botni sozlash
-1. BotFather’da botni yarating va Web App URL’ni bot menyusiga biriktiring: /mybots → bot → Bot Settings → Menu Button → Configure menu button.
-2. Botni doimiy ishlaydigan Python hostga joylang. Kerakli maxfiy muhit o‘zgaruvchilari: BOT_TOKEN va ADMIN_CHAT_ID.
-3. ADMIN_CHAT_ID ni botga /start yuborgan adminning Telegram chat ID’si bilan belgilang.
-4. Dependencies: pip install -r requirements.txt; ishga tushirish: python bot.py.
-5. Bot tokenini hech qachon kodga, commitga yoki chatga qo‘shmang. Uni hosting sozlamalarida secret sifatida saqlang.
+Bot kodi: bot.py. Python 3.11+ va dependencies uchun pip install -r requirements.txt, so‘ng python bot.py.
 
-BotFather’ga Telegram Mini App URL’ni Menu Button/Web App sifatida kiritish kerak. Bot o‘zi mustaqil ishlashi uchun host doim online bo‘lishi shart; GitHub Pages faqat frontend’ni host qiladi.
+### Buyurtmalarni ishga tushirish
+Bot kodi buyurtmani admin chatiga yuborishi uchun uni uzluksiz ishlaydigan Python hostingga joylang va maxfiy sozlamalarda quyidagilarni belgilang:
 
+- BOT_TOKEN — BotFather bergan yangi token.
+- ADMIN_CHAT_ID — buyurtmalar boradigan kafe adminining Telegram chat ID raqami.
+- WEB_APP_URL — ixtiyoriy; odatda yuqoridagi GitHub Pages manzilidan foydalanadi.
 
-## Telegram bot maxfiyligi
-Bot tokeni faqat bot ishlaydigan hostingdagi maxfiy environment setting’da BOT_TOKEN nomi bilan saqlansin. ADMIN_CHAT_ID ham shu hosting sozlamasida belgilanadi.
+Tokenni GitHub kodi, commit, Telegram Saved Messages yoki chatga joylamang. Uni faqat hostingning private environment/secrets sozlamasida saqlang. Admin avval botga /start yuborishi kerak.
 
-
-Mini App manbasini GitHub Pages’da GitHub Actions qilib tanlang. Har bir main commit saytni avtomatik qayta joylaydi.
+## Muhim
+Menyu mahsulotlari va narxlari hozir demo qiymatlar. Ishga tushirishdan oldin Anise tasdiqlagan haqiqiy taomlar, narxlar, allergenlar va ish vaqtini kiriting.
