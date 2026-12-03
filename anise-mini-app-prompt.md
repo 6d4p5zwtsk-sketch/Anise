@@ -1,14 +1,14 @@
 # Anise Telegram Mini App uchun prompt
 
-Anise nomli, Parij atmosferasidagi kafe uchun mijozlar Telegram ichida ochib buyurtma beradigan Mini App yarat.
+ANISÉ Pâtisserie nomli, Parij atmosferasidagi fransuz qandolatchiligi uchun mijozlar Telegram ichida ochib buyurtma beradigan Mini App yarat.
 
 ## Brend va ko‘rinish
 
-- Nafis, iliq va fransuzcha kafe kayfiyatini ber.
+- Nafis, iliq va fransuzcha pâtisserie kayfiyatini ber.
 - Asosiy ranglar: yumshoq pushti, atirgul rang va tillo aksentlar; fon esa och krem rang bo‘lsin.
 - Sarlavhalarda nafis serif shrift, qolgan matnlarda o‘qilishi oson sans-serif ishlat.
 - Mobil telefonga mos, Telegram Web App ichida qulay ochiladigan dizayn qil.
-- Kafe nomi: **anise**. Qisqa ibora: **“Bir oz Parij, bir luqmada.”**
+- Brend nomi: **ANISÉ Pâtisserie**. Qisqa ibora: **“Bir oz Parij, bir luqmada.”**
 - Matnlar o‘zbek tilida bo‘lsin.
 
 ## Mijoz imkoniyatlari
@@ -21,7 +21,7 @@ Anise nomli, Parij atmosferasidagi kafe uchun mijozlar Telegram ichida ochib buy
 - Telegram Mini App API mavjud bo‘lsa, `Telegram.WebApp.sendData()` orqali buyurtma ma’lumotlarini botga yuborish.
 - Bot API mavjud bo‘lmasa, buyurtmani tasdiqlash prototipi ko‘rsatilsin.
 
-## Kafe ma’lumotlari
+## Pâtisserie ma’lumotlari
 
 Haqiqiy manzil, ish vaqti, menyu va narxlar berilmagan. Ularni uydirma fakt sifatida ko‘rsatma; edit qilish oson placeholder yoki namuna ma’lumot болгон байлга. Mijozning to‘lov usuli, yetkazib berish yoki olib ketish tanlovi talab etilsa, avval shu talablar va tegishli ma’lumotlar aniqlashtirilsin.
 
