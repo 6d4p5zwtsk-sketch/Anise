@@ -21,11 +21,11 @@ Mijoz savatga mahsulot qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, 
 Botdagi «🤖 AI menyu maslahatchisi» tugmasi mijozga menyudan mahsulot tavsiya qiladi. AI tarkib va allergenlarni taxmin qilmaydi, buyurtma yoki to‘lov qabul qilmaydi. Foydalanuvchi savollari javob tayyorlash uchun OpenAI API’ga yuboriladi; mijozga shaxsiy ma’lumot yubormaslik eslatiladi. AI uchun hostingda `OPENAI_API_KEY` maxfiy sozlamasi talab qilinadi. Standart model `gpt-6-luna`; `OPENAI_MODEL` bilan almashtirish mumkin. API’dan foydalanish model token sarfiga qarab hisoblanadi. Kalit qo‘yilmaguncha tugma tayyorlanayotganini bildiradi.
 
 ## Hosting
-Bot kodi bot.py doimiy ishlaydigan Python hostingda ishlashi kerak. Maxfiy hosting sozlamalari:
-- BOT_TOKEN — BotFather’dan olingan amaldagi token.
-- ADMIN_CHAT_ID — buyurtma boradigan admin chat ID. Botga /start va /id yuborilgach olinadi.
-- WEB_APP_URL — ixtiyoriy; standart qiymat GitHub Pages manzili.
-- OPENAI_API_KEY — AI maslahatchisi uchun OpenAI API kaliti; GitHub yoki ochiq chatga yozmang.
-- OPENAI_MODEL — ixtiyoriy; standart model `gpt-6-luna`.
+Bot uchun Render’da doimiy ishlaydigan Python worker sozlamasi [render.yaml](render.yaml) faylida tayyor. Render bu worker uchun hozirgi tarifda oyiga $7 oladi. [Render Blueprint’ni oching](https://dashboard.render.com/blueprint/new?repo=https://github.com/6d4p5zwtsk-sketch/Anise) va `render.yaml` ni tanlab yarating. Worker ishga tushishi uchun Render Environment bo‘limiga quyidagi maxfiy qiymatlarni kiriting:
+- `BOT_TOKEN` — BotFather’dan olingan amaldagi bot tokeni.
+- `ADMIN_CHAT_ID` — yangi buyurtmalar boradigan admin chat ID. Botga `/start` va `/id` yuborilgach olinadi.
+- `OPENAI_API_KEY` — ixtiyoriy, AI maslahatchisi uchun. Kalitni GitHub yoki ochiq chatga yozmang.
 
-Tokenni GitHub, kanal yoki chatga joylamang. GitHub Pages Mini App’ni tarqatadi; Telegram bot serveri hostingda alohida va uzluksiz ishlashi zarur.
+`OPENAI_MODEL` standart holatda `gpt-6-luna`; `WEB_APP_URL` berilmasa, Mini App GitHub Pages manzilidan ochiladi. Repozitoriyga ulanganidan so‘ng yangi commitlar worker’ni avtomatik yangilaydi.
+
+Render worker’ni ishga tushirishdan oldin bot tokenini BotFather’da yangilang: token avval chatda oshkor qilingan, shuning uchun xavfsiz emas. Yangi tokenni faqat Render’dagi maxfiy Environment qiymatiga kiriting. GitHub Pages Mini App’ni tarqatadi; Telegram bot serveri alohida hostingda doimiy ishlaydi.
