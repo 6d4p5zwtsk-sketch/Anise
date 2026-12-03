@@ -30,7 +30,7 @@ logging.basicConfig(
 logger = logging.getLogger("anise-bot")
 
 BOT_TOKEN = os.environ["BOT_TOKEN"]
-ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])
+ADMIN_CHAT_ID = int(os.getenv("ADMIN_CHAT_ID", "0"))
 WEB_APP_URL = os.getenv(
     "WEB_APP_URL", "https://6d4p5zwtsk-sketch.github.io/Anise/"
 )
@@ -261,6 +261,12 @@ def order_keyboard(chat_id: int, ref: str) -> InlineKeyboardMarkup:
 
 async def receive_order(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     message = update.effective_message
+    if ADMIN_CHAT_ID <= 0:
+        await message.reply_text(
+            "Buyurtmalar vaqtincha sozlanmoqda. Iltimos, birozdan keyin qayta urinib ko‘ring.",
+            reply_markup=menu_keyboard(),
+        )
+        return
     try:
         order = json.loads(message.web_app_data.data)
         if not isinstance(order, dict):
