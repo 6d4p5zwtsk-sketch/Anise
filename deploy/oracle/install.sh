@@ -55,12 +55,6 @@ if [[ ! "${BOT_TOKEN}" =~ ^[0-9]+:[A-Za-z0-9_-]+$ ]]; then
   exit 1
 fi
 
-read -r -p "Admin Telegram chat ID (use /id in the bot): " ADMIN_CHAT_ID
-if [[ ! "${ADMIN_CHAT_ID}" =~ ^-?[0-9]+$ ]]; then
-  echo "ADMIN_CHAT_ID must be a number." >&2
-  exit 1
-fi
-
 read -r -s -p "OpenAI API key for the optional AI adviser (press Enter to skip): " OPENAI_API_KEY
 echo
 if [[ -n "${OPENAI_API_KEY}" && ! "${OPENAI_API_KEY}" =~ ^[A-Za-z0-9_-]+$ ]]; then
@@ -71,7 +65,7 @@ fi
 umask 077
 {
   printf 'BOT_TOKEN=%s\n' "${BOT_TOKEN}"
-  printf 'ADMIN_CHAT_ID=%s\n' "${ADMIN_CHAT_ID}"
+  printf 'ADMIN_CHAT_ID=0\n'
   if [[ -n "${OPENAI_API_KEY}" ]]; then
     printf 'OPENAI_API_KEY=%s\n' "${OPENAI_API_KEY}"
   fi
@@ -105,10 +99,39 @@ ProtectHome=true
 WantedBy=multi-user.target
 UNIT
 
+cat > /usr/local/sbin/anise-set-admin-id <<'SETADMIN'
+#!/usr/bin/env bash
+set -euo pipefail
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run this command with sudo." >&2
+  exit 1
+fi
+read -r -p "Admin Telegram chat ID (get it by sending /id to the bot): " ADMIN_CHAT_ID
+if [[ ! "${ADMIN_CHAT_ID}" =~ ^-?[0-9]+$ || "${ADMIN_CHAT_ID}" == "0" ]]; then
+  echo "Enter a valid non-zero numeric chat ID." >&2
+  exit 1
+fi
+ENV_FILE="/etc/anise-bot.env"
+TMP_FILE="$(mktemp)"
+awk -v id="${ADMIN_CHAT_ID}" '
+  /^ADMIN_CHAT_ID=/ { print "ADMIN_CHAT_ID=" id; found=1; next }
+  { print }
+  END { if (!found) exit 1 }
+' "${ENV_FILE}" > "${TMP_FILE}"
+chmod 0640 "${TMP_FILE}"
+chown root:anise "${TMP_FILE}"
+mv "${TMP_FILE}" "${ENV_FILE}"
+systemctl restart anise-bot.service
+echo "Admin chat is configured; the bot has restarted."
+SETADMIN
+chmod 0750 /usr/local/sbin/anise-set-admin-id
+
 systemctl daemon-reload
 systemctl enable --now anise-bot.service
 
 echo
 echo "Anise bot service is installed and enabled."
+echo "Send /start and /id to the bot, then set the admin chat ID:"
+echo "  sudo anise-set-admin-id"
 echo "Check status with: sudo systemctl status anise-bot"
 echo "View logs with: sudo journalctl -u anise-bot -f"
