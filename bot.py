@@ -38,7 +38,7 @@ CATALOG = {
     1: ("Espresso", 18000),
     2: ("Americano", 22000),
     3: ("Cappuccino", 29000),
-    4: ("Café latte", 32000),
+    4: ("Latte", 32000),
     5: ("Flat white", 33000),
     6: ("Mocha", 35000),
     7: ("Vanilli raf", 36000),
@@ -99,7 +99,7 @@ def menu_keyboard() -> ReplyKeyboardMarkup:
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.effective_message.reply_text(
-        "Anise kafesiga xush kelibsiz! ☕🌷\n"
+        "ANISÉ Pâtisserie’ga xush kelibsiz! ☕🌷\n"
         "Parij kayfiyatidagi qahva, yangi pishiriqlar va shirinliklar. "
         "Buyurtma uchun pastdagi “Menyu” tugmasini bosing.",
         reply_markup=menu_keyboard(),
