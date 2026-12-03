@@ -1,6 +1,6 @@
 # Anise Telegram Mini App
 
-ANISÉ — Jizzaxdagi Parij kayfiyatidagi kafe uchun oq, mayin pushti va tillo ranglardagi buyurtma ilovasi.
+ANISÉ Pâtisserie — Jizzaxdagi Parij kayfiyatidagi fransuz qandolatchiligi uchun oq, mayin pushti va tillo ranglardagi buyurtma ilovasi.
 
 ## Havolalar
 - Menyu: https://6d4p5zwtsk-sketch.github.io/Anise/
