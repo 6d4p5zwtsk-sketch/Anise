@@ -17,10 +17,15 @@ Fon musiqasi: Émile Waldteufelning «The Sirens Waltz» asari, Pietro Deiro ijr
 ## Buyurtma oqimi
 Mijoz savatga mahsulot qo‘shadi, olib ketish yoki yetkazib berishni tanlaydi, ism, telefon va zarur bo‘lsa manzilini yuboradi. Bot jami narxni o‘z katalogidan qayta hisoblaydi va admin buyurtmani qabul qilish/holatini belgilash tugmalarini ko‘radi.
 
+## AI menyu maslahatchisi
+Botdagi «🤖 AI menyu maslahatchisi» tugmasi mijozga menyudan mahsulot tavsiya qiladi. AI tarkib va allergenlarni taxmin qilmaydi, buyurtma yoki to‘lov qabul qilmaydi. Foydalanuvchi savollari javob tayyorlash uchun OpenAI API’ga yuboriladi; mijozga shaxsiy ma’lumot yubormaslik eslatiladi. AI uchun hostingda `OPENAI_API_KEY` maxfiy sozlamasi talab qilinadi. Standart model `gpt-6-luna`; `OPENAI_MODEL` bilan almashtirish mumkin. API’dan foydalanish model token sarfiga qarab hisoblanadi. Kalit qo‘yilmaguncha tugma tayyorlanayotganini bildiradi.
+
 ## Hosting
 Bot kodi bot.py doimiy ishlaydigan Python hostingda ishlashi kerak. Maxfiy hosting sozlamalari:
 - BOT_TOKEN — BotFather’dan olingan amaldagi token.
 - ADMIN_CHAT_ID — buyurtma boradigan admin chat ID. Botga /start va /id yuborilgach olinadi.
 - WEB_APP_URL — ixtiyoriy; standart qiymat GitHub Pages manzili.
+- OPENAI_API_KEY — AI maslahatchisi uchun OpenAI API kaliti; GitHub yoki ochiq chatga yozmang.
+- OPENAI_MODEL — ixtiyoriy; standart model `gpt-6-luna`.
 
 Tokenni GitHub, kanal yoki chatga joylamang. GitHub Pages Mini App’ni tarqatadi; Telegram bot serveri hostingda alohida va uzluksiz ishlashi zarur.
