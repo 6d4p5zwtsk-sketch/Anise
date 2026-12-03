@@ -38,7 +38,7 @@ CATALOG = {
     1: ("Espresso", 18000),
     2: ("Americano", 22000),
     3: ("Cappuccino", 29000),
-    4: ("Latte", 32000),
+    4: ("Café latte", 32000),
     5: ("Flat white", 33000),
     6: ("Mocha", 35000),
     7: ("Vanilli raf", 36000),
