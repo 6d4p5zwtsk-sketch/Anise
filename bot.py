@@ -121,7 +121,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await update.effective_message.reply_text(
         "ANISÉ Pâtisserie’ga xush kelibsiz! ☕🌷\n"
         "Parij kayfiyatidagi qahva, yangi pishiriqlar va shirinliklar. "
-        "Buyurtma uchun pastdagi “Menyu” tugmasini bosing.",
+        "Buyurtma uchun “Menyu”, tanlovga maslahat uchun “AI menyu maslahatchisi”ni bosing.",
         reply_markup=menu_keyboard(),
     )
 
