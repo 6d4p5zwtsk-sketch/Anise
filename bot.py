@@ -2,8 +2,10 @@ import html
 import json
 import logging
 import os
+import time
 import uuid
 
+from openai import AsyncOpenAI
 from telegram import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
@@ -32,6 +34,16 @@ ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])
 WEB_APP_URL = os.getenv(
     "WEB_APP_URL", "https://6d4p5zwtsk-sketch.github.io/Anise/"
 )
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+AI_CLIENT = (
+    AsyncOpenAI(api_key=OPENAI_API_KEY, timeout=20.0, max_retries=1)
+    if OPENAI_API_KEY
+    else None
+)
+AI_BUTTON_TEXT = "🤖 AI menyu maslahatchisi"
+AI_STOP_TEXT = "✖️ Maslahatni tugatish"
+AI_MAX_INPUT_CHARS = 800
 
 # Working draft menu: Anise must confirm products and prices before accepting live orders.
 CATALOG = {
@@ -89,15 +101,23 @@ CATALOG = {
 }
 
 
-def menu_keyboard() -> ReplyKeyboardMarkup:
+def menu_keyboard(ai_mode: bool = False) -> ReplyKeyboardMarkup:
+    rows = [
+        [KeyboardButton("Menyu", web_app=WebAppInfo(url=WEB_APP_URL))],
+        [KeyboardButton(AI_BUTTON_TEXT)],
+    ]
+    if ai_mode:
+        rows.append([KeyboardButton(AI_STOP_TEXT)])
     return ReplyKeyboardMarkup(
-        [[KeyboardButton("Menyu", web_app=WebAppInfo(url=WEB_APP_URL))]],
+        rows,
         resize_keyboard=True,
         is_persistent=True,
     )
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    context.user_data.pop("ai_mode", None)
+    context.user_data.pop("ai_history", None)
     await update.effective_message.reply_text(
         "ANISÉ Pâtisserie’ga xush kelibsiz! ☕🌷\n"
         "Parij kayfiyatidagi qahva, yangi pishiriqlar va shirinliklar. "
@@ -107,10 +127,113 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    context.user_data.pop("ai_mode", None)
+    context.user_data.pop("ai_history", None)
     await update.effective_message.reply_text(
         "Menyuni ochish uchun pastdagi “Menyu” tugmasini bosing. 🌷",
         reply_markup=menu_keyboard(),
     )
+
+
+def ai_instructions() -> str:
+    menu_text = "\n".join(
+        f"- {name}: {price:,} so‘m" for name, price in CATALOG.values()
+    )
+    return (
+        "Sen ANISÉ Pâtisserie’ning muloyim menyu maslahatchisisan. "
+        "Mijozga o‘zbek tilida qisqa, iliq va foydali javob ber. "
+        "Didiga qarab quyidagi mahsulotlardan tanlashga yordam ber.\n\n"
+        f"Menyu (narxlar ishchi namuna, yakuniy narxni xodim tasdiqlaydi):\n{menu_text}\n\n"
+        "Tarkib, allergen, halollik yoki tibbiy savolga taxmin bilan javob berma; "
+        "bu ma’lumotlar tasdiqlanmaganini aytib, ANISÉ xodimiga murojaat qilishni tavsiya qil. "
+        "Mijozdan telefon, manzil, to‘lov ma’lumoti yoki boshqa shaxsiy ma’lumotni so‘rama. "
+        "Buyurtma qabul qilma; buyurtma uchun Telegram menyusini ochishni ayt. "
+        "Boshqa mavzulardagi savollarga qisqa javob berib, suhbatni menyu tanlashga qaytar."
+    )
+
+
+async def start_ai_advisor(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    message = update.effective_message
+    if not AI_CLIENT:
+        await message.reply_text(
+            "AI menyu maslahatchisi hozircha tayyorlanmoqda. 🌷 "
+            "Hozircha pastdagi “Menyu” tugmasidan foydalaning.",
+            reply_markup=menu_keyboard(),
+        )
+        return
+
+    context.user_data["ai_mode"] = True
+    context.user_data["ai_history"] = []
+    await message.reply_text(
+        "🤖 Menyu maslahatchisiga xush kelibsiz! Qanday ta’m yoqishini yozing — "
+        "qahva, kruassan yoki shirinlik tanlashga yordam beraman.\n\n"
+        "Tarkib va allergenlarni xodimdan aniqlashtiring. "
+        "Javob uchun xabaringiz OpenAI AI xizmatiga yuboriladi; shaxsiy ma’lumot yubormang.",
+        reply_markup=menu_keyboard(ai_mode=True),
+    )
+
+
+async def stop_ai_advisor(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    context.user_data.pop("ai_mode", None)
+    context.user_data.pop("ai_history", None)
+    await update.effective_message.reply_text(
+        "Menyu maslahatchisi yopildi. Buyurtma berish uchun “Menyu”ni bosing. 🌷",
+        reply_markup=menu_keyboard(),
+    )
+
+
+async def answer_ai_advisor(
+    update: Update, context: ContextTypes.DEFAULT_TYPE
+) -> None:
+    message = update.effective_message
+    if not context.user_data.get("ai_mode") or not message or not message.text:
+        return
+    question = message.text.strip()
+    if question == AI_BUTTON_TEXT:
+        await start_ai_advisor(update, context)
+        return
+    if question == AI_STOP_TEXT or question == "Menyu":
+        await stop_ai_advisor(update, context)
+        return
+    if len(question) > AI_MAX_INPUT_CHARS:
+        await message.reply_text("Savolni qisqaroq yozing, iltimos. 🌷")
+        return
+
+    now = time.monotonic()
+    if now - context.user_data.get("ai_last_request", 0) < 2:
+        await message.reply_text("Bir oz kutib, yana yozing. 🌷")
+        return
+    context.user_data["ai_last_request"] = now
+    history = list(context.user_data.get("ai_history", []))
+    history.append({"role": "user", "content": question})
+    try:
+        await context.bot.send_chat_action(
+            chat_id=message.chat_id, action="typing"
+        )
+        response = await AI_CLIENT.responses.create(
+            model=OPENAI_MODEL,
+            instructions=ai_instructions(),
+            input=history[-8:],
+            max_output_tokens=220,
+        )
+        answer = response.output_text.strip()
+        if not answer:
+            raise ValueError("Empty AI response")
+    except Exception:
+        logger.exception("AI menu advisor request failed")
+        await message.reply_text(
+            "Hozir javob bera olmadim. Menyuni ko‘ring yoki xodimimizga yozing. 🌷",
+            reply_markup=menu_keyboard(ai_mode=True),
+        )
+        return
+
+    history.append({"role": "assistant", "content": answer})
+    context.user_data["ai_history"] = history[-8:]
+    await message.reply_text(answer[:3500], reply_markup=menu_keyboard(ai_mode=True))
 
 
 async def my_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -244,6 +367,9 @@ def main() -> None:
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("menu", menu))
     app.add_handler(CommandHandler("id", my_id))
+    app.add_handler(MessageHandler(filters.Regex(f"^{AI_BUTTON_TEXT}$"), start_ai_advisor))
+    app.add_handler(MessageHandler(filters.Regex(f"^{AI_STOP_TEXT}$"), stop_ai_advisor))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, answer_ai_advisor))
     app.add_handler(MessageHandler(filters.StatusUpdate.WEB_APP_DATA, receive_order))
     app.add_handler(CallbackQueryHandler(update_order_status, pattern=r"^st\|"))
     app.run_polling(allowed_updates=Update.ALL_TYPES)
