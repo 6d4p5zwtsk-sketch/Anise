@@ -10,7 +10,7 @@ ANISÉ Pâtisserie — Jizzaxdagi Parij kayfiyatidagi fransuz qandolatchiligi uc
 - Logo: [anise-logo.svg](anise-logo.svg)
 
 ## Menyu va dizayn
-Mini App’da 51 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia Cafe & Bakery rasmiy katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va Anise narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va ko‘rsatilgan narxlarni Anise tasdiqlashi kerak.
+Mini App’da 51 ta ichimlik, nonushta, kruassan, sendvich va desert kartalari bor. Menyu bo‘limlari va pishiriq turlarini [Safia rasmiy mahsulot katalogi](https://safiabakery.uz/en) kabi ommaviy bakery menyularidan ilhomlanib kengaytirdik; mahsulot nomlari va ANISÉ narxlari alohida ishchi namuna. Safia logotipi yoki mahsulot fotosuratlari ishlatilmagan. Mahsulot tarkibi va narxlarni ANISÉ Pâtisserie tasdiqlashi kerak.
 
 Fon musiqasi: Émile Waldteufelning «The Sirens Waltz» asari, Pietro Deiro ijrosidagi tarixiy akkordeon yozuvi. Yozuv [Wikimedia Commons’da jamoat mulki](https://commons.wikimedia.org/wiki/File:The_Sirens_Waltz_(op._154)_(1878).ogg) sifatida berilgan. Mini App musiqa ijrosini boshlashga urinadi; Telegram yoki brauzer avto-ijroni bloklasa, foydalanuvchi yuqoridagi ♫ tugmasini bosib yoqadi. Fon va taom rasmlari Unsplash manbalaridan olinadi.
 
